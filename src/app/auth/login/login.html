@@ -1,0 +1,65 @@
+<!-- src/app/auth/login/login.component.html -->
+
+<div class="login-container">
+    <mat-card class="login-card">
+        <mat-card-header>
+            <mat-card-title>Iniciar Sesión</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <!-- El formulario usa [formGroup] para enlazarlo con this.form del componente -->
+            <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+                <!-- Alert de error — solo se muestra si errorMessage no está vacío -->
+                <div class="alert alert-error" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+
+                <!-- Campo username -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Usuario</mat-label>
+                    <input matInput formControlName="username" placeholder="Tu nombre de usuario"
+                        autocomplete="username" />
+                    <!-- mat-error se muestra automáticamente cuando el campo es inválido y tocado -->
+                    <mat-error *ngIf="isFieldInvalid('username')">
+                        {{ getFieldError('username') }}
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Campo password -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Contraseña</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+                        autocomplete="current-password" />
+                    <!-- Botón para mostrar/ocultar la contraseña -->
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="isFieldInvalid('password')">
+                        {{ getFieldError('password') }}
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Link de recuperación -->
+                <div class="forgot-link">
+                    <a routerLink="/auth/forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <!-- Botón submit -->
+                <button mat-raised-button color="primary" type="submit" class="full-width submit-btn"
+                    [disabled]="isLoading">
+                    <!-- El spinner aparece cuando isLoading = true -->
+                    <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                    <span *ngIf="!isLoading">Ingresar</span>
+                </button>
+
+            </form>
+        </mat-card-content>
+
+        <mat-card-actions>
+            <p class="register-link">
+                ¿No tienes cuenta? <a routerLink="/auth/register">Regístrate aquí</a>
+            </p>
+        </mat-card-actions>
+    </mat-card>
+</div>
